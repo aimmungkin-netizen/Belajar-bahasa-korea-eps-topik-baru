@@ -19,7 +19,7 @@ h2.section{font-size:17px;margin:22px 2px 12px}.chapter-list{display:grid;gap:9p
 </style>
 </head>
 <body>
-<header><div class="header-inner"><small>PERSONAL LEARNING PLATFORM</small><h1>EPS-TOPIK Learning 🇰🇷</h1><p>Belajar bahasa Korea secara bertahap berdasarkan buku standar EPS-TOPIK.</p></div></header>
+<header><div class="header-inner"><small>PLATFORM BELAJAR PRIBADI</small><h1>EPS-TOPIK Learning 🇰🇷</h1><p>Belajar bahasa Korea secara bertahap berdasarkan buku standar EPS-TOPIK.</p></div></header>
 <div class="container">
 <section id="home">
 <div class="card"><div class="progress-head"><span>Progres Belajar</span><span id="progressText">0 / 30 Bab</span></div><div class="bar"><div class="fill" id="progressFill"></div></div></div>
@@ -27,44 +27,44 @@ h2.section{font-size:17px;margin:22px 2px 12px}.chapter-list{display:grid;gap:9p
 </section>
 <section id="lesson" class="hidden">
 <button class="back" onclick="showHome()">← Kembali ke daftar bab</button>
-<div class="card"><div class="muted" id="chapterNumber">CHAPTER 01</div><h2 class="lesson-title" id="lessonTitle"></h2><div class="lesson-sub" id="lessonSubtitle"></div></div>
+<div class="card"><div class="muted" id="chapterNumber">BAB 01</div><h2 class="lesson-title" id="lessonTitle"></h2><div class="lesson-sub" id="lessonSubtitle"></div></div>
 <div class="tabs" id="tabs"></div><div id="lessonContent"></div>
 </section>
 </div>
 <footer>EPS-TOPIK Learning · Belajar sedikit demi sedikit, setiap hari.</footer>
 <script>
-/* DATA BAB: judul mengikuti daftar isi PDF NEW 한국어 표준교재 1. */
+/* DATA BAB: judul Korea dan terjemahan Indonesia mengikuti daftar isi buku. */
 const chapters = [
-{id:1,title:"자기소개",sub:"Self Introduction"},
-{id:2,title:"생활용품",sub:"Daily Necessities"},
-{id:3,title:"위치와 장소",sub:"Locations and Places"},
-{id:4,title:"동작과 사물",sub:"Actions and Objects"},
-{id:5,title:"날짜와 요일",sub:"Dates and Days of the Week"},
-{id:6,title:"하루 일과",sub:"Daily Routine"},
-{id:7,title:"계절과 날씨",sub:"Seasons and the Weather"},
-{id:8,title:"가족과 친구",sub:"Family and Friends"},
-{id:9,title:"음식 주문",sub:"Ordering Food"},
-{id:10,title:"물건 구입",sub:"Shopping"},
-{id:11,title:"집안일",sub:"Household Chores"},
-{id:12,title:"대중교통",sub:"Public Transportation"},
-{id:13,title:"주말 활동",sub:"Weekend Activities"},
-{id:14,title:"길 찾기",sub:"Getting Directions"},
-{id:15,title:"옷차림",sub:"Clothing"},
-{id:16,title:"집 구하기",sub:"Finding a House"},
-{id:17,title:"휴가",sub:"Vacation"},
-{id:18,title:"취미",sub:"Hobbies"},
-{id:19,title:"요리",sub:"Cooking"},
-{id:20,title:"인터넷과 스마트폰",sub:"The Internet and Smartphones"},
-{id:21,title:"병원",sub:"Hospital"},
-{id:22,title:"약국",sub:"Pharmacy"},
-{id:23,title:"우체국",sub:"Post Office"},
+{id:1,title:"자기소개",sub:"Perkenalan Diri"},
+{id:2,title:"생활용품",sub:"Kebutuhan Sehari-hari"},
+{id:3,title:"위치와 장소",sub:"Lokasi dan Tempat"},
+{id:4,title:"동작과 사물",sub:"Aktivitas dan Benda"},
+{id:5,title:"날짜와 요일",sub:"Tanggal dan Hari"},
+{id:6,title:"하루 일과",sub:"Kegiatan Sehari-hari"},
+{id:7,title:"계절과 날씨",sub:"Musim dan Cuaca"},
+{id:8,title:"가족과 친구",sub:"Keluarga dan Teman"},
+{id:9,title:"음식 주문",sub:"Memesan Makanan"},
+{id:10,title:"물건 구입",sub:"Membeli Barang"},
+{id:11,title:"집안일",sub:"Pekerjaan Rumah Tangga"},
+{id:12,title:"대중교통",sub:"Transportasi Umum"},
+{id:13,title:"주말 활동",sub:"Kegiatan Akhir Pekan"},
+{id:14,title:"길 찾기",sub:"Mencari Jalan"},
+{id:15,title:"옷차림",sub:"Pakaian"},
+{id:16,title:"집 구하기",sub:"Mencari Tempat Tinggal"},
+{id:17,title:"휴가",sub:"Liburan"},
+{id:18,title:"취미",sub:"Hobi"},
+{id:19,title:"요리",sub:"Memasak"},
+{id:20,title:"인터넷과 스마트폰",sub:"Internet dan Telepon Pintar"},
+{id:21,title:"병원",sub:"Rumah Sakit"},
+{id:22,title:"약국",sub:"Apotek"},
+{id:23,title:"우체국",sub:"Kantor Pos"},
 {id:24,title:"은행",sub:"Bank"},
-{id:25,title:"외국인 근로자 지원 기관",sub:"Foreign Workers Support Center"},
-{id:26,title:"한국의 주거 문화와 음식 문화",sub:"Korean Housing Culture and Food Culture"},
-{id:27,title:"한국의 기념일",sub:"Korean Commemorative Days"},
-{id:28,title:"한국의 명절",sub:"Korean Traditional Holidays"},
-{id:29,title:"한국의 예절",sub:"Korean Etiquette"},
-{id:30,title:"한국의 대중문화",sub:"Korean Popular Culture"}
+{id:25,title:"외국인 근로자 지원 기관",sub:"Lembaga Dukungan bagi Pekerja Asing"},
+{id:26,title:"한국의 주거 문화와 음식 문화",sub:"Budaya Tempat Tinggal dan Makanan di Korea"},
+{id:27,title:"한국의 기념일",sub:"Hari-Hari Peringatan di Korea"},
+{id:28,title:"한국의 명절",sub:"Hari Raya Tradisional Korea"},
+{id:29,title:"한국의 예절",sub:"Tata Krama di Korea"},
+{id:30,title:"한국의 대중문화",sub:"Budaya Populer Korea"}
 ];
 
 /*
@@ -75,13 +75,13 @@ const chapters = [
 const categoryList = [
 {id:"overview",label:"Materi"},
 {id:"vocab",label:"Kosakata"},
-{id:"grammar",label:"Grammar"},
+{id:"grammar",label:"Tata Bahasa"},
 {id:"dialog",label:"Percakapan"},
 {id:"pronunciation",label:"Pelafalan"},
 {id:"expressions",label:"Ungkapan"},
 {id:"culture",label:"Budaya & Informasi"},
 {id:"reading",label:"Membaca"},
-{id:"listening",label:"Listening"},
+{id:"listening",label:"Menyimak"},
 {id:"quiz",label:"Latihan EPS-TOPIK"}
 ];
 const lessonData = {};
@@ -118,7 +118,7 @@ function openChapter(id){
  const ch=chapters.find(x=>x.id===id);
  document.getElementById("home").classList.add("hidden");
  document.getElementById("lesson").classList.remove("hidden");
- document.getElementById("chapterNumber").textContent="CHAPTER "+String(id).padStart(2,"0");
+ document.getElementById("chapterNumber").textContent="BAB "+String(id).padStart(2,"0");
  document.getElementById("lessonTitle").textContent=ch.title;
  document.getElementById("lessonSubtitle").textContent=ch.sub;
  renderTabs();selectCategory("overview");window.scrollTo(0,0);
