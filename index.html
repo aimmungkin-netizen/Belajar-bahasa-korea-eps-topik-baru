@@ -318,6 +318,166 @@ lessonData[28].grammar = [{title:"1. -고 나서",html:"<p>-고 나서: menyatak
 lessonData[29].grammar = [{title:"1. -(으)ㄹ 수 있다/없다",html:"<p>-(으)ㄹ 수 있다/없다: menyatakan kemampuan, kemungkinan, atau ketidakmungkinan.</p><p><b>Contoh kalimat:</b></p><div class=\"meta-row\"><span class=\"korean\">여기에서 사진을 찍을 수 있어요?</span><br>Bolehkah mengambil foto di sini?</div>"},{title:"2. -(으)면 안 되다",html:"<p>-(으)면 안 되다: menyatakan larangan bahwa suatu tindakan tidak boleh dilakukan.</p><p><b>Contoh kalimat:</b></p><div class=\"meta-row\"><span class=\"korean\">공공장소에서 담배를 피우면 안 돼요.</span><br>Tidak boleh merokok di tempat umum.</div>"}];
 lessonData[30].grammar = [{title:"1. -는/(으)ㄴ 것 같다",html:"<p>-는/(으)ㄴ 것 같다: menyatakan perkiraan atau kesan bahwa sesuatu tampaknya demikian.</p><p><b>Contoh kalimat:</b></p><div class=\"meta-row\"><span class=\"korean\">경기가 재미있는 것 같아요.</span><br>Pertandingannya tampaknya menarik.</div>"},{title:"2. -기 쉽다/어렵다",html:"<p>-기 쉽다/어렵다: menyatakan bahwa suatu tindakan mudah atau sulit dilakukan.</p><p><b>Contoh kalimat:</b></p><div class=\"meta-row\"><span class=\"korean\">한국어 발음은 어려워요.</span><br>Pelafalan bahasa Korea sulit.</div>"}];
 
+/* PERCAKAPAN BAB 1–30: disusun mengikuti situasi dan dialog pada buku sumber. */
+function makeDialog(title, turns){
+ return {title,html:turns.map(t=>`<div class="meta-row"><b>${t[0]}</b><span class="korean">${t[1]}</span><br>${t[2]}</div>`).join("")};
+}
+const dialogPack = {
+1:[
+ makeDialog("Sesi 1 — Menanyakan asal negara",[
+ ["아궁","안녕하세요? 아궁입니다. 동티모르 사람입니다.","Halo, saya Agung. Saya orang Timor Leste."],
+ ["마두","안녕하세요? 마두입니다.","Halo, saya Madhu."],
+ ["아궁","어느 나라 사람입니까?","Anda berasal dari negara mana?"],
+ ["마두","네팔 사람입니다.","Saya orang Nepal."]]),
+ makeDialog("Sesi 2 — Menanyakan pekerjaan",[
+ ["닛차난","안녕하세요? 저는 닛차난입니다. 태국 사람입니다.","Halo, saya Nitchanan. Saya orang Thailand."],
+ ["칼로","안녕하세요? 저는 칼로입니다. 필리핀 사람입니다.","Halo, saya Carlo. Saya orang Filipina."],
+ ["닛차난","칼로 씨는 학생입니까?","Carlo, apakah Anda seorang pelajar?"],
+ ["칼로","아니요. 저는 근로자입니다.","Bukan. Saya seorang pekerja."]])],
+2:[
+ makeDialog("Sesi 1 — Menyebutkan nama benda",[
+ ["자하라","유진 씨, 이건 뭐예요?","Yujin, ini apa?"],["유진","달력이에요.","Ini kalender."],["자하라","저건 뭐예요?","Kalau yang di sana apa?"],["유진","아, 저건 시계예요.","Oh, itu jam."]]),
+ makeDialog("Sesi 2 — Menanyakan kepemilikan",[
+ ["유수프","아궁 씨, 이건 마두 씨의 가방이에요?","Agung, apakah ini tas Madhu?"],["아궁","아니요, 제 가방이에요.","Bukan, ini tas saya."],["유수프","이건 뭐예요?","Kalau ini apa?"],["아궁","마두 씨의 가족사진이에요.","Ini foto keluarga Madhu."]])],
+3:[
+ makeDialog("Sesi 1 — Menanyakan benda di rumah",[
+ ["다라","침대가 있어요?","Apakah ada tempat tidur?"],["프엉","네, 침대가 있어요.","Ya, ada tempat tidur."],["다라","옷장도 있어요?","Apakah ada lemari pakaian juga?"],["프엉","아니요, 옷장은 없어요. 소파가 있어요.","Tidak, tidak ada lemari. Ada sofa."]]),
+ makeDialog("Sesi 2 — Menanyakan lokasi",[
+ ["마두","닛차난 씨는 어디에 있어요?","Di mana Nitchanan?"],["자하라","식당에 있어요.","Dia ada di restoran."],["마두","아지자 씨도 식당에 있어요?","Apakah Aziza juga ada di restoran?"],["자하라","아니요, 아지자 씨는 미용실에 있어요.","Tidak, Aziza ada di salon."]])],
+4:[
+ makeDialog("Sesi 1 — Menanyakan kegiatan",[
+ ["진수","다라 씨는 뭐 해요?","Apa yang sedang dilakukan Dara?"],["프엉","다라 씨는 요리해요.","Dara sedang memasak."],["진수","닛차난 씨도 요리해요?","Apakah Nitchanan juga memasak?"],["프엉","아니요, 닛차난 씨는 운동해요.","Tidak, Nitchanan sedang berolahraga."]]),
+ makeDialog("Sesi 2 — Kegiatan saat ini",[
+ ["프엉","왕민 씨, 지금 뭐 해요?","Wangmin, sekarang sedang apa?"],["왕민","저는 텔레비전을 봐요.","Saya sedang menonton televisi."],["프엉","프엉 씨도 지금 텔레비전을 봐요?","Apakah kamu juga sedang menonton televisi?"],["프엉","아니요. 저는 밥을 먹어요.","Tidak. Saya sedang makan."]])],
+5:[
+ makeDialog("Sesi 1 — Kegiatan akhir pekan",[
+ ["칼로","푸캄 씨, 주말에 뭐 해요?","Phukham, apa yang kamu lakukan pada akhir pekan?"],["푸캄","토요일에 한국어를 공부해요. 일요일에 운동해요.","Hari Sabtu saya belajar bahasa Korea. Hari Minggu saya berolahraga."],["칼로","오늘은 뭐 해요?","Hari ini kamu melakukan apa?"],["푸캄","오늘은 영화를 봐요.","Hari ini saya menonton film."]]),
+ makeDialog("Sesi 2 — Hari ulang tahun",[
+ ["프엉","생일이 언제예요?","Kapan hari ulang tahunmu?"],["다라","5월 20일이에요.","Tanggal 20 Mei."],["프엉","생일에 뭐 했어요?","Apa yang kamu lakukan saat ulang tahun?"],["다라","친구가 기숙사에 왔어요. 케이크를 먹었어요.","Teman datang ke asrama. Kami makan kue."]])],
+6:[
+ makeDialog("Sesi 1 — Menanyakan waktu",[
+ ["진수","칼로 씨, 지금 몇 시입니까?","Carlo, sekarang pukul berapa?"],["칼로","5시 반입니다.","Pukul setengah enam."],["진수","몇 시에 집에 갑니까?","Pukul berapa kamu pulang ke rumah?"],["칼로","저녁 8시에 집에 갑니다.","Saya pulang pukul delapan malam."]]),
+ makeDialog("Sesi 2 — Kegiatan kemarin",[
+ ["유진","유수프 씨, 어제 뭘 했습니까?","Yusuf, kemarin kamu melakukan apa?"],["유수프","마트에서 장을 봤습니다. 그리고 친구를 만났습니다.","Saya berbelanja kebutuhan di minimarket, lalu bertemu teman."],["유수프","유진 씨는 뭘 했습니까?","Kalau Yujin melakukan apa?"],["유진","저는 공원에서 운동했습니다.","Saya berolahraga di taman."]])],
+7:[
+ makeDialog("Sesi 1 — Musim yang disukai",[
+ ["칼로","자야 씨는 무슨 계절을 좋아해요?","Jaya, musim apa yang kamu sukai?"],["자야","저는 여름을 좋아해요.","Saya suka musim panas."],["칼로","몽골의 겨울은 어때요?","Bagaimana musim dingin di Mongolia?"],["자야","몽골의 겨울은 너무 추워요.","Musim dingin di Mongolia sangat dingin."]]),
+ makeDialog("Sesi 2 — Cuaca di dua kota",[
+ ["다라","여보세요? 투이 씨, 하노이는 지금 날씨가 어때요?","Halo? Thuy, bagaimana cuaca di Hanoi sekarang?"],["투이","비가 많이 와요. 서울에도 비가 와요?","Hujan turun deras. Apakah di Seoul juga hujan?"],["다라","아니요, 비가 안 와요.","Tidak, tidak hujan."],["투이","그럼 많이 더워요?","Kalau begitu, apakah sangat panas?"],["다라","오늘은 바람이 불어요. 별로 안 더워요.","Hari ini berangin. Tidak terlalu panas."]])],
+8:[
+ makeDialog("Sesi 1 — Pekerjaan ibu",[
+ ["마두","프엉 씨, 어머니께서 한국에 계세요?","Phuong, apakah ibu Anda berada di Korea?"],["프엉","네, 같이 살아요.","Ya, kami tinggal bersama."],["마두","어머니께서는 한국에서 무슨 일을 하세요?","Apa pekerjaan ibu Anda di Korea?"],["프엉","베트남 식당에서 일하세요. 요리를 잘하세요.","Beliau bekerja di restoran Vietnam. Beliau pandai memasak."]]),
+ makeDialog("Sesi 2 — Menanyakan pekerjaan ayah",[
+ ["왕민","가족사진이네요. 이분이 어머니세요?","Ini foto keluarga, ya. Apakah beliau ibu Anda?"],["닛차난","네, 이분이 어머니시고, 이분이 아버지세요.","Ya, ini ibu saya dan ini ayah saya."],["왕민","아버지께서는 무슨 일을 하세요?","Apa pekerjaan ayah Anda?"],["닛차난","아버지께서는 경찰관이세요.","Ayah saya seorang polisi."]])],
+9:[
+ makeDialog("Sesi 1 — Memesan makanan",[
+ ["점원","어서 오세요. 뭐 드시겠어요?","Selamat datang. Anda ingin makan apa?"],["아궁","저는 비빔밥 주세요.","Saya pesan bibimbap."],["아미나","저는 김치찌개 주세요.","Saya pesan sup kimchi."],["점원","네, 알겠습니다.","Baik, saya mengerti."],["아궁","물도 좀 주세요.","Tolong beri kami air juga."]]),
+ makeDialog("Sesi 2 — Memesan minuman dan kue",[
+ ["민민아웅","커피 두 잔 주세요. 빵 있어요?","Tolong dua cangkir kopi. Apakah ada roti?"],["점원","아니요, 없어요. 케이크는 있어요.","Tidak ada roti. Tetapi ada kue."],["민민아웅","그럼 커피 두 잔하고 케이크 주세요.","Kalau begitu, dua cangkir kopi dan kue."],["점원","네, 알겠습니다.","Baik, saya mengerti."]])],
+10:[
+ makeDialog("Sesi 1 — Membeli buah",[
+ ["주인","어서 오세요.","Selamat datang."],["프엉","과일이 싱싱하네요. 뭐가 맛있어요?","Buahnya segar. Buah apa yang enak?"],["주인","딸기하고 오렌지가 맛있어요.","Stroberi dan jeruk enak."],["프엉","딸기 한 상자하고 오렌지 다섯 개 주세요. 얼마예요?","Tolong satu kotak stroberi dan lima jeruk. Berapa harganya?"],["주인","이만 원이에요.","Dua puluh ribu won."]]),
+ makeDialog("Sesi 2 — Menawar harga pakaian",[
+ ["칼로","사장님, 이 바지 얼마예요?","Pak, berapa harga celana ini?"],["주인","사만 삼천 원이에요.","Empat puluh tiga ribu won."],["칼로","비싸네요. 좀 깎아 주세요.","Mahal juga. Tolong kurangi sedikit harganya."],["주인","알았어요. 사만 원 주세요.","Baik. Bayar empat puluh ribu won."],["칼로","감사합니다. 종이 가방에 넣어 주세요.","Terima kasih. Tolong masukkan ke kantong kertas."]])],
+11:[
+ makeDialog("Sesi 1 — Memilah sampah",[
+ ["칼로","푸캄 씨, 쓰레기가 많네요.","Phukham, sampahnya banyak sekali."],["푸캄","어제 집에서 친구들하고 저녁을 먹었어요. 그래서 쓰레기가 많아요.","Kemarin saya makan malam bersama teman-teman di rumah. Karena itu sampahnya banyak."],["칼로","쓰레기는 쓰레기봉투에 넣어야 돼요.","Sampah harus dimasukkan ke kantong sampah."],["푸캄","캔도 쓰레기봉투에 넣어요?","Apakah kaleng juga dimasukkan ke kantong sampah?"],["칼로","그건 따로 버려야 돼요.","Kaleng harus dibuang secara terpisah."]]),
+ makeDialog("Sesi 2 — Meminta bantuan",[
+ ["마두","아궁 씨, 지금 기숙사에 있어요?","Agung, apakah kamu sekarang di asrama?"],["아궁","네, 기숙사예요. 왜 전화했어요?","Ya, saya di asrama. Mengapa menelepon?"],["마두","비가 와요. 빨래 좀 걷어 주세요.","Sedang hujan. Tolong angkat jemuran."],["아궁","제가 빨리 빨래를 걷을게요. 천천히 오세요.","Saya akan segera mengangkat jemuran. Datanglah pelan-pelan."]])],
+12:[
+ makeDialog("Sesi 1 — Bertanya rute ke bandara",[
+ ["마두","내일 공항에 가야 돼요. 회사에서 공항까지 어떻게 가요?","Besok saya harus pergi ke bandara. Bagaimana cara pergi dari kantor ke bandara?"],["진수","버스로 가요.","Pergilah naik bus."],["마두","몇 번 버스를 타야 돼요?","Saya harus naik bus nomor berapa?"],["진수","회사 앞에서 100번 버스를 타세요.","Naik bus nomor 100 di depan kantor."],["마두","얼마나 걸려요?","Berapa lama waktu perjalanannya?"],["진수","1시간쯤 걸려요.","Sekitar satu jam."]]),
+ makeDialog("Sesi 2 — Menjelaskan perjalanan",[
+ ["아궁","늦어서 미안해요. 퇴근 시간이라서 차가 막혔어요.","Maaf saya terlambat. Lalu lintas macet karena jam pulang kerja."],["자하라","괜찮아요. 여기까지 버스를 타고 왔어요?","Tidak apa-apa. Apakah kamu naik bus ke sini?"],["아궁","네. 자하라 씨는 어떻게 왔어요?","Ya. Kalau Zahara datang dengan apa?"],["자하라","회사가 가까워서 걸어왔어요. 20분쯤 걸렸어요.","Saya berjalan kaki karena kantor dekat. Perjalanannya sekitar 20 menit."]])],
+13:[
+ makeDialog("Sesi 1 — Rencana akhir pekan",[
+ ["다라","아지자 씨, 오늘 친구를 만날 거예요?","Aziza, apakah hari ini akan bertemu teman?"],["아지자","아니요, 친구가 바빠서 못 만나요.","Tidak, teman saya sibuk jadi kami tidak bisa bertemu."],["다라","그럼 뭐 할 거예요?","Kalau begitu, apa yang akan dilakukan?"],["아지자","기숙사에서 책을 읽을 거예요.","Saya akan membaca buku di asrama."],["다라","오늘은 쉴 거예요.","Hari ini saya akan beristirahat."]]),
+ makeDialog("Sesi 2 — Menanyakan lokasi",[
+ ["칼로","왕민 씨, 어디 가요?","Wangmin, mau pergi ke mana?"],["왕민","마두 씨 방에 가요. 마두 씨 방은 어디에 있어요?","Saya mau ke kamar Madhu. Di mana kamar Madhu?"],["칼로","마두 씨 방은 휴게실 옆에 있어요. 2층으로 가야 돼요.","Kamar Madhu berada di sebelah ruang istirahat. Naiklah ke lantai dua."],["왕민","고마워요.","Terima kasih."]])],
+14:[
+ makeDialog("Sesi 1 — Menanyakan tempat",[
+ ["유수프","회사 근처에 약국이 있어요?","Apakah ada apotek di dekat kantor?"],["프엉","네, 가까워요. 마트 안에 있어요.","Ya, dekat. Apotek itu ada di dalam mart."],["유수프","마트에 어떻게 가요?","Bagaimana cara pergi ke mart?"],["프엉","회사 앞 사거리에서 오른쪽으로 가세요.","Di perempatan depan kantor, beloklah ke kanan."]]),
+ makeDialog("Sesi 2 — Menjelaskan arah",[
+ ["디안","왕민 씨, 지금 어디에 있어요?","Wangmin, sekarang kamu ada di mana?"],["왕민","영화관 앞에 있어요.","Saya ada di depan bioskop."],["디안","무슨 옷을 입고 있어요?","Kamu memakai pakaian apa?"],["왕민","셔츠하고 반바지를 입고 있어요. 모자도 쓰고 있어요.","Saya memakai kemeja, celana pendek, dan topi."]])],
+15:[
+ makeDialog("Sesi 1 — Mencari tempat tinggal",[
+ ["자야","다라 씨, 이번 주말에 같이 부동산에 가 주세요.","Dara, tolong temani saya ke agen properti akhir pekan ini."],["다라","알겠어요. 그런데 부동산은 왜 가요?","Baik. Tetapi mengapa pergi ke agen properti?"],["자야","다음 달에 원룸 계약이 끝나요. 월세가 비싸서 이사하고 싶어요.","Kontrak kamar studio saya berakhir bulan depan. Sewanya mahal, jadi saya ingin pindah."],["다라","우리 집 근처 부동산에 가요. 월세가 싸요.","Ayo ke agen properti dekat rumah saya. Sewanya murah."]]),
+ makeDialog("Sesi 2 — Menanyakan harga sewa",[
+ ["직원","어서 오세요. 어떻게 오셨어요?","Selamat datang. Ada keperluan apa?"],["칼로","원룸을 알아보고 싶어서 왔어요.","Saya datang untuk mencari kamar studio."],["직원","지하철역 근처에 조용한 원룸이 하나 있어요.","Ada kamar studio yang tenang di dekat stasiun kereta bawah tanah."],["칼로","월세가 얼마예요?","Berapa biaya sewanya per bulan?"],["직원","오십만 원이에요. 조금 비싸지만 깨끗해요.","Lima ratus ribu won. Sedikit mahal, tetapi bersih."]])],
+16:[
+ makeDialog("Sesi 1 — Merencanakan liburan",[
+ ["마두","아궁 씨, 이번 휴가 때 뭐 할 거예요?","Agung, apa yang akan kamu lakukan saat liburan ini?"],["아궁","친구하고 부산에 여행을 갈 거예요.","Saya akan pergi berwisata ke Busan bersama teman."],["마두","부산에 갈 때 뭘 타고 가요?","Naik apa ke Busan?"],["아궁","KTX를 탈 거예요. 호텔도 예약했어요.","Saya akan naik KTX. Saya juga sudah memesan hotel."]]),
+ makeDialog("Sesi 2 — Menceritakan perjalanan",[
+ ["자야","왕민 씨, 제주도 여행은 어땠어요?","Wangmin, bagaimana perjalanan ke Pulau Jeju?"],["왕민","아주 좋았어요. 경치가 좋고 음식도 맛있었어요.","Sangat menyenangkan. Pemandangannya indah dan makanannya enak."],["자야","제주도에서 뭐 했어요?","Apa yang kamu lakukan di Jeju?"],["왕민","해수욕장에 갔어요. 한라산 등산도 했어요.","Saya pergi ke pantai dan mendaki Gunung Hallasan."]])],
+17:[
+ makeDialog("Sesi 1 — Membicarakan hobi",[
+ ["왕민","자야 씨는 취미가 뭐예요?","Jaya, apa hobimu?"],["자야","제 취미는 등산이에요.","Hobi saya mendaki gunung."],["왕민","시간이 있을 때 뭐 해요?","Apa yang kamu lakukan saat punya waktu?"],["자야","저는 친구하고 운동해요.","Saya berolahraga bersama teman."]]),
+ makeDialog("Sesi 2 — Mengajak berolahraga",[
+ ["아궁","민수 씨도 축구를 좋아해요?","Minsu, apakah kamu juga suka sepak bola?"],["민수","네, 좋아해요.","Ya, saya suka."],["아궁","그럼 이번 주말에 같이 축구할까요?","Kalau begitu, bagaimana kalau bermain sepak bola bersama akhir pekan ini?"],["민수","네, 좋아요. 이번 주말에 만나요.","Ya, boleh. Sampai bertemu akhir pekan ini."]])],
+18:[
+ makeDialog("Sesi 1 — Menanyakan masakan",[
+ ["자야","와, 이게 무슨 음식이에요? 다라 씨가 만들었어요?","Wah, makanan apa ini? Apakah Dara yang membuatnya?"],["다라","네, 불고기예요. 한번 먹어 보세요.","Ya, ini bulgogi. Silakan coba."],["자야","요리법을 어디에서 배웠어요?","Di mana kamu belajar cara memasaknya?"],["다라","요리 교실에서 배웠어요.","Saya belajar di kelas memasak."],["자야","아주 맛있어요.","Rasanya sangat enak."]]),
+ makeDialog("Sesi 2 — Membicarakan cara memasak",[
+ ["왕민","프엉 씨는 요리하는 것을 좋아해요?","Phuong, apakah kamu suka memasak?"],["프엉","네, 요리하는 게 취미예요.","Ya, memasak adalah hobi saya."],["왕민","무슨 음식을 잘 만들어요?","Makanan apa yang pandai kamu buat?"],["프엉","떡볶이를 잘 만들어요. 떡과 채소와 양념을 넣고 끓여요.","Saya pandai membuat tteokbokki. Saya merebus kue beras, sayuran, dan bumbu bersama-sama."]])],
+19:[
+ makeDialog("Sesi 1 — Menggunakan blog",[
+ ["프엉","왕민 씨, 지금 뭐 해요?","Wangmin, sekarang sedang apa?"],["왕민","블로그에 글을 쓰고 있어요.","Saya sedang menulis di blog."],["프엉","어떤 블로그예요?","Blog seperti apa?"],["왕민","한국 생활 소개 블로그예요. 고향 친구들한테 한국 생활을 소개해요.","Blog tentang kehidupan di Korea. Saya memperkenalkan kehidupan di Korea kepada teman-teman di kampung halaman."]]),
+ makeDialog("Sesi 2 — Mengirim pesan",[
+ ["친구","휴대 전화로 사진을 보냈어요?","Apakah kamu mengirim foto melalui ponsel?"],["왕민","네, 인터넷으로 사진을 보냈어요.","Ya, saya mengirim foto melalui internet."],["친구","블로그에 글을 자주 써요?","Apakah kamu sering menulis di blog?"],["왕민","네, 시간이 있을 때마다 써요.","Ya, saya menulis setiap kali ada waktu."]])],
+20:[
+ makeDialog("Sesi 1 — Menggunakan blog",[
+ ["프엉","왕민 씨, 지금 뭐 해요?","Wangmin, sekarang sedang apa?"],["왕민","블로그에 글을 쓰고 있어요.","Saya sedang menulis di blog."],["프엉","어떤 블로그예요?","Blog seperti apa?"],["왕민","한국 생활 소개 블로그예요. 고향 친구들한테 한국 생활을 소개해요.","Blog tentang kehidupan di Korea. Saya memperkenalkan kehidupan di Korea kepada teman-teman di kampung halaman."]]),
+ makeDialog("Sesi 2 — Berbagi foto di media sosial",[
+ ["진수","닛차난 씨 아이디 좀 가르쳐 줄래요? 사진을 보고 싶어요.","Nitchanan, boleh beritahu ID akunmu? Saya ingin melihat foto-fotomu."],["닛차난","네, 좋아요. 진수 씨 아이디도 가르쳐 주세요.","Ya, boleh. Beri tahu saya juga ID akunmu."],["진수","닛차난 씨도 SNS를 해요?","Apakah kamu juga menggunakan media sosial?"],["닛차난","네, 저는 SNS에 여행 사진을 자주 올려요.","Ya, saya sering mengunggah foto perjalanan di media sosial."]])],
+21:[
+ makeDialog("Sesi 1 — Membeli obat",[
+ ["약사","민민아웅 씨, 약 나왔습니다. 이건 기침약이고 이건 콧물약이에요.","Min Min Aung, obatnya sudah siap. Ini obat batuk dan ini obat pilek."],["민민아웅","이 약을 먹으면 졸려요?","Apakah obat ini membuat mengantuk?"],["약사","네, 졸리니까 운전하지 마세요.","Ya, obat ini membuat mengantuk, jadi jangan mengemudi."],["민민아웅","이 노란색 약은 뭐예요?","Kalau obat berwarna kuning ini apa?"],["약사","열이 날 때 먹는 거예요. 물을 많이 마시면 좋아요.","Ini diminum saat demam. Sebaiknya minum banyak air."]]),
+ makeDialog("Sesi 2 — Meminta saran apoteker",[
+ ["약사","어서 오세요. 어떻게 오셨어요?","Selamat datang. Ada keluhan apa?"],["딜로바","어지럽고 소화가 잘 안 돼요.","Saya pusing dan sulit mencerna makanan."],["약사","이 소화제를 드셔 보세요. 약을 드신 후에 따뜻한 차를 많이 드세요.","Cobalah obat pencernaan ini. Setelah minum obat, minumlah banyak teh hangat."],["딜로바","네, 알겠습니다. 고맙습니다.","Baik, saya mengerti. Terima kasih."]])],
+22:[
+ makeDialog("Sesi 1 — Mengirim paket",[
+ ["다린두","이 소포를 부산으로 보내고 싶은데 지금 보내면 언제 도착해요?","Saya ingin mengirim paket ini ke Busan. Jika dikirim sekarang, kapan tiba?"],["직원","일반 소포는 3일이 걸리는데 익일 특급으로 보내면 내일 도착해요.","Paket biasa memerlukan tiga hari, tetapi layanan ekspres sehari sampai besok."],["다린두","그럼 익일 특급으로 보내 주세요.","Kalau begitu, tolong kirim dengan layanan ekspres sehari."],["직원","소포 안에 뭐가 있어요? 주소하고 전화번호를 써 주세요.","Apa isi paketnya? Tolong tulis alamat dan nomor telepon."]]),
+ makeDialog("Sesi 2 — Membayar ongkos kirim",[
+ ["직원","어서 오세요. 뭘 도와드릴까요?","Selamat datang. Ada yang bisa saya bantu?"],["다라","이 소포를 캄보디아로 보내고 싶은데요.","Saya ingin mengirim paket ini ke Kamboja."],["직원","무게가 4kg이니까 일반 항공 우편은 27,000원이고 EMS는 34,000원이에요.","Beratnya 4 kg. Pos udara biasa 27.000 won dan EMS 34.000 won."],["다라","그럼 EMS로 보내 주세요.","Kalau begitu, tolong kirim dengan EMS."]])],
+23:[
+ makeDialog("Sesi 1 — Membuka rekening",[
+ ["닛차난","통장하고 체크 카드를 만들려고 왔는데요.","Saya datang untuk membuat buku rekening dan kartu debit."],["은행원","신분증과 도장, 거주지 증명 서류를 가지고 오셨어요?","Apakah Anda membawa kartu identitas, stempel, dan bukti tempat tinggal?"],["닛차난","네, 그런데 도장이 없는데요.","Ya, tetapi saya tidak punya stempel."],["은행원","그럼 서명도 괜찮습니다. 먼저 이 서류를 작성해 주세요.","Kalau begitu, tanda tangan juga boleh. Silakan isi formulir ini terlebih dahulu."]]),
+ makeDialog("Sesi 2 — Menukar uang",[
+ ["직원","어서 오세요. 뭘 도와드릴까요?","Selamat datang. Ada yang bisa saya bantu?"],["프엉","달러를 한국 돈으로 바꾸고 싶어요. 오늘 환율이 어떻게 돼요?","Saya ingin menukar dolar ke won Korea. Berapa nilai tukar hari ini?"],["직원","1달러에 1,350원입니다.","Satu dolar sama dengan 1.350 won."],["프엉","그럼 500달러를 바꿔 주세요. 여기 신분증과 500달러 있습니다.","Kalau begitu, tolong tukarkan 500 dolar. Ini kartu identitas dan 500 dolar saya."]])],
+24:[
+ makeDialog("Sesi 1 — Mendaftar kelas bahasa",[
+ ["직원","안녕하세요? 어떻게 오셨어요?","Halo. Ada keperluan apa?"],["프엉","한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?","Saya datang untuk mendaftar kelas bahasa Korea. Sekarang masa pendaftarannya, bukan?"],["직원","네, 맞습니다. 어느 반에서 공부하고 싶어요?","Benar. Anda ingin belajar di kelas yang mana?"],["프엉","중급반하고 토픽반을 다 신청할 수 있어요?","Apakah saya bisa mendaftar kelas menengah dan kelas TOPIK sekaligus?"],["직원","한 반만 신청할 수 있어요.","Anda hanya boleh mendaftar satu kelas."]]),
+ makeDialog("Sesi 2 — Mengikuti kegiatan",[
+ ["반장","디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?","Dian, saat Chuseok ada lomba menyanyi bagi pekerja asing. Mau ikut?"],["디안","저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요.","Saya belum pernah bernyanyi di depan banyak orang, jadi agak gugup."],["반장","연습하면 괜찮을 거예요. 걱정하지 마세요.","Kalau berlatih, pasti akan baik-baik saja. Jangan khawatir."],["디안","좋아요. 한번 해 볼게요.","Baik, saya akan mencobanya."]])],
+25:[
+ makeDialog("Sesi 1 — Mendaftar kelas bahasa",[
+ ["직원","안녕하세요? 어떻게 오셨어요?","Halo. Ada keperluan apa?"],["프엉","한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?","Saya datang untuk mendaftar kelas bahasa Korea. Sekarang masa pendaftarannya, bukan?"],["직원","네, 맞습니다. 어느 반에서 공부하고 싶어요?","Benar. Anda ingin belajar di kelas yang mana?"],["프엉","중급반하고 토픽반을 다 신청할 수 있어요?","Apakah saya bisa mendaftar kelas menengah dan kelas TOPIK sekaligus?"],["직원","한 반만 신청할 수 있어요. 이번에는 중급반에서 공부하세요.","Anda hanya boleh mendaftar satu kelas. Kali ini silakan belajar di kelas menengah."]]),
+ makeDialog("Sesi 2 — Mengikuti lomba menyanyi",[
+ ["반장","디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?","Dian, saat Chuseok ada lomba menyanyi bagi pekerja asing. Mau ikut?"],["디안","많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요.","Saya belum pernah bernyanyi di depan banyak orang, jadi agak gugup."],["반장","연습하면 괜찮을 거예요. 걱정하지 마세요.","Kalau berlatih, pasti akan baik-baik saja. Jangan khawatir."],["디안","좋아요. 한번 해 볼게요.","Baik, saya akan mencobanya."],["반장","내일까지 신청해야 되기 때문에 시간이 많지 않아요.","Pendaftaran harus dilakukan paling lambat besok, jadi waktunya tidak banyak."]])],
+26:[makeDialog("Percakapan — Budaya tempat tinggal",[
+ ["디안","집이 정말 예쁘네요. 집 구경 좀 해도 돼요?","Rumah ini sangat indah. Bolehkah saya melihat-lihat?"],["과장","그럼요. 천천히 구경하세요.","Tentu. Silakan melihat-lihat dengan santai."],["디안","과장님은 왜 한옥에서 살아요?","Mengapa Anda tinggal di rumah hanok?"],["과장","마당이 넓고 나무가 많아서 마음에 들었어요.","Saya menyukainya karena halamannya luas dan banyak pohon."],["디안","마당에서 차를 마셔도 돼요?","Bolehkah kita minum teh di halaman?"],["과장","그럼요. 우리 마당에서 차를 마셔요.","Tentu. Mari minum teh di halaman."]])],
+27:[makeDialog("Percakapan — Hari peringatan",[
+ ["마두","유진 씨, 같이 저녁 먹을래요?","Yujin, mau makan malam bersama?"],["유진","내일이 어버이날이라서 선물 사러 가야 해요.","Besok Hari Orang Tua, jadi saya harus membeli hadiah."],["마두","어버이날은 무슨 날이에요?","Hari Orang Tua itu hari apa?"],["유진","부모님께 감사의 마음을 전하는 날이에요. 꽃과 선물도 드려요.","Hari untuk menyampaikan rasa terima kasih kepada orang tua. Kami juga memberikan bunga dan hadiah."],["마두","네팔에는 어머니날과 아버지의 날이 따로 있어요.","Di Nepal, Hari Ibu dan Hari Ayah dirayakan secara terpisah."]])],
+28:[makeDialog("Percakapan — Hari raya tradisional",[
+ ["진수","닛차난 씨, 설날에 뭐 했어요?","Nitchanan, apa yang kamu lakukan saat Seollal?"],["닛차난","고향 친구들하고 고향 음식을 만들어 먹었어요.","Saya membuat dan makan makanan khas kampung halaman bersama teman-teman."],["진수","저는 할아버지 댁에 갔어요. 차례를 지내고 나서 떡국을 먹었어요.","Saya pergi ke rumah kakek. Setelah upacara penghormatan leluhur, kami makan tteokguk."],["닛차난","다음에 우리 집에서 같이 떡국을 만들어 먹어요.","Lain kali mari membuat dan makan tteokguk bersama di rumah saya."]])],
+29:[makeDialog("Percakapan — Tata krama di Korea",[
+ ["아궁","저는 여기에서 잠깐 담배 피우고 식당에 들어갈게요.","Saya akan merokok sebentar di sini lalu masuk ke restoran."],["마두","아궁 씨, 여기에서 담배를 피울 수 없어요. 여기는 금연 구역이에요.","Agung, kamu tidak boleh merokok di sini. Ini kawasan bebas rokok."],["아궁","밖에서 담배를 피울 수 없어요?","Apakah di luar juga tidak boleh merokok?"],["마두","담배를 피우고 싶으면 흡연 구역에 가야 돼요.","Kalau ingin merokok, kamu harus pergi ke area merokok."],["아궁","그럼 흡연 구역은 어디에 있어요?","Kalau begitu, di mana area merokok?"],["마두","회사 근처에 있어요. 우리 밥부터 먹어요.","Ada di dekat perusahaan. Mari makan dulu."]])],
+30:[makeDialog("Percakapan — Budaya populer Korea",[
+ ["왕민","자야 씨는 한국에서 야구 경기장에 처음 왔지요?","Jaya, ini pertama kalinya kamu datang ke stadion bisbol di Korea, bukan?"],["자야","네, 처음 왔어요. 한국에서는 야구가 인기가 많은 것 같아요.","Ya, ini pertama kali. Sepertinya bisbol sangat populer di Korea."],["왕민","인기 있는 팀 경기는 표를 예매하는 게 힘들어요.","Tiket pertandingan tim populer sulit dipesan."],["자야","음식을 먹는 사람들도 많네요.","Banyak juga orang yang makan."],["왕민","경기를 볼 때 음식을 먹으면 더 맛있어요. 우리도 치킨 먹을까요?","Makan terasa lebih nikmat saat menonton pertandingan. Bagaimana kalau kita juga makan ayam goreng?"],["자야","좋아요. 제가 사 올게요.","Baik. Saya akan membelinya."]])]
+};
+/* Penyesuaian nomor bab sesuai daftar isi buku mulai Bab 13. */
+const originalDialogPack={...dialogPack};
+dialogPack[13]=[originalDialogPack[13][0]];
+dialogPack[14]=[originalDialogPack[13][1],originalDialogPack[14][0]];
+dialogPack[15]=[originalDialogPack[14][1],makeDialog("Latihan percakapan — Menanyakan pakaian",[
+ ["디안","왕민 씨, 오늘 무슨 옷을 입었어요?","Wangmin, pakaian apa yang kamu kenakan hari ini?"],
+ ["왕민","셔츠하고 바지를 입었어요. 모자도 썼어요.","Saya memakai kemeja dan celana. Saya juga memakai topi."],
+ ["디안","그 모자가 잘 어울려요.","Topi itu cocok untukmu."],
+ ["왕민","고마워요.","Terima kasih."]])];
+for(let chapter=16;chapter<=25;chapter++) dialogPack[chapter]=originalDialogPack[chapter-1];
+Object.keys(dialogPack).forEach(id=>{lessonData[Number(id)].dialog=dialogPack[id];});
+
+
 function renderTabs(){
  const tabs=document.getElementById("tabs");tabs.innerHTML="";
  categoryList.forEach(cat=>{
